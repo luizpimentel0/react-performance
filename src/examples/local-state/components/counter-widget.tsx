@@ -1,16 +1,23 @@
 import { Card } from '$components/card';
 import { Button } from '$components/button';
+import { useCallback, useState } from 'react';
 
-// WRONG: Receiving state and setters as props
-interface CounterWidgetWrongProps {
-  count: number;
-  onIncrement: () => void;
-  onDecrement: () => void;
-  onReset: () => void;
+const useCounter = () => {
+  const [count, setCount] = useState(0);
+  const increment = useCallback(() => setCount((previous) => previous + 1), []);
+  const decrement = useCallback(() => setCount((previous) => previous - 1), []);
+  const reset = useCallback(() => setCount(0), []);
+
+  return {
+    count,
+    increment,
+    decrement,
+    reset
+  }
 }
 
-export function CounterWidgetWrong({ count, onIncrement, onDecrement, onReset }: CounterWidgetWrongProps) {
-  console.log('CounterWidget rendered');
+export function CounterWidget() {
+  const { count, increment, decrement, reset } = useCounter();
 
   return (
     <Card className="p-6">
@@ -22,17 +29,17 @@ export function CounterWidgetWrong({ count, onIncrement, onDecrement, onReset }:
       </p>
 
       <div className="flex items-center justify-center space-x-4">
-        <Button onClick={onDecrement} variant="secondary">
+        <Button onClick={decrement} variant="secondary">
           −
         </Button>
         <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{count}</span>
-        <Button onClick={onIncrement} variant="secondary">
+        <Button onClick={increment} variant="secondary">
           +
         </Button>
       </div>
 
       <div className="mt-4 flex justify-center">
-        <Button onClick={onReset} variant="secondary" size="small">
+        <Button onClick={reset} variant="secondary" size="small">
           Reset
         </Button>
       </div>
